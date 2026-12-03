@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
-import { SITE_TEXT } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { HOME_SEO } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: SITE_TEXT.ar.fullName,
-  description: SITE_TEXT.ar.description,
+  title: HOME_SEO.ar.title,
+  description: HOME_SEO.ar.description,
   path: "/",
   locale: "ar",
 });

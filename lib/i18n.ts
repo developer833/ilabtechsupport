@@ -39,6 +39,7 @@ export const UI = {
     nav: {
       services: "Services",
       approved: "Approved Phones",
+      shield: "iLab Shield",
       locations: "Locations",
       blog: "Blog",
       contact: "Contact",
@@ -77,6 +78,7 @@ export const UI = {
       links: [
         ["/", "iPhone Service Center"],
         ["/ilab-approved-phone-1", "iLab Approved Phone"],
+        ["/ilab-shield", "iLab Shield"],
         ["/get-directions-1", "Get Directions"],
         ["/blog", "Blog"],
         ["/social-media", "Social Media"],
@@ -103,6 +105,7 @@ export const UI = {
     nav: {
       services: "الخدمات",
       approved: "هواتف iLab المعتمدة",
+      shield: "iLab Shield",
       locations: "الفروع",
       blog: "المدونة",
       contact: "اتصل بنا",
@@ -141,6 +144,7 @@ export const UI = {
       links: [
         ["/", "مركز خدمة iPhone"],
         ["/ilab-approved-phone-1", "هواتف iLab المعتمدة"],
+        ["/ilab-shield", "iLab Shield"],
         ["/get-directions-1", "الاتجاهات"],
         ["/blog", "المدونة"],
         ["/social-media", "وسائل التواصل الاجتماعي"],

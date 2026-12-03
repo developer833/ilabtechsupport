@@ -16,6 +16,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const NAV_LINKS = [
     { href: localePath(locale, "/services"), label: t.nav.services },
     { href: localePath(locale, "/ilab-approved-phone-1"), label: t.nav.approved },
+    { href: localePath(locale, "/ilab-shield"), label: t.nav.shield },
     { href: localePath(locale, "/#locations"), label: t.nav.locations },
     { href: localePath(locale, "/blog"), label: t.nav.blog },
     { href: localePath(locale, "/contact-us"), label: t.nav.contact },
@@ -63,7 +64,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </span>
         </Link>
 
-        <nav aria-label={t.mainNav} className="hidden items-center gap-8 lg:flex">
+        <nav aria-label={t.mainNav} className="hidden items-center gap-5 lg:flex xl:gap-8">
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}

@@ -7,6 +7,20 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://ilabtechsupport.com"
 ).replace(/\/$/, "");
 
+/** Home page <title> and meta description (keyword first for search results). */
+export const HOME_SEO = {
+  en: {
+    title: "iPhone & Android Repair in Bahrain | iLab Tech Support",
+    description:
+      "Cracked screen, weak battery or water damage? iLab repairs iPhone, Samsung and all Android phones at 3 Bahrain branches. Get a quote on WhatsApp today.",
+  },
+  ar: {
+    title: "إصلاح iPhone وأندرويد في البحرين | iLab Tech Support",
+    description:
+      "شاشة مكسورة أو بطارية ضعيفة أو أضرار سوائل؟ تصلح iLab أجهزة iPhone وسامسونج وجميع هواتف أندرويد في 3 فروع بالبحرين. اطلب عرض سعر عبر واتساب.",
+  },
+} as const;
+
 export const SITE = {
   name: "iLab Tech Support",
   fullName: "iLab Tech Support | iPhone & Android Repair in Bahrain",
@@ -219,6 +233,14 @@ export const FAQS = [
   {
     q: "Which devices does iLab Tech Support repair in Bahrain?",
     a: "We repair iPhone and all Android phones, including Samsung (and Samsung foldables), Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo and Vivo. We also repair iPad, MacBook, Apple AirPods and headsets, and PlayStation consoles.",
+  },
+  {
+    q: "Do you repair Android phones other than Samsung?",
+    a: "Yes. We repair Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo, Vivo and other Android phones. Message us your exact model on WhatsApp to confirm the repair.",
+  },
+  {
+    q: "How much does a phone repair cost?",
+    a: "It depends on your device model and the fault. Send us your model and the problem on WhatsApp and our team will give you a quote before any work begins.",
   },
   {
     q: "What types of repair do you offer?",

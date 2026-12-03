@@ -21,6 +21,7 @@ import { SERVICE_IMAGES } from "@/lib/services/images";
 import type { BrandId, Faq, ImageKey } from "@/lib/services/types";
 import { ORG_ID, breadcrumbSchema, buildMetadata, graph, webPageSchema } from "@/lib/seo";
 import { SITE, SITE_URL, waLink } from "@/lib/site";
+import { ShieldTeaser } from "@/components/pages/shield";
 import { ServiceQuote } from "./service-quote";
 import { SymptomChecker } from "./symptom-checker";
 
@@ -737,6 +738,7 @@ export function ServicesIndexView({ locale }: { locale: Locale }) {
         </Wrap>
       ))}
 
+      <ShieldTeaser locale={locale} />
       <ReviewsSection locale={locale} reviews={reviewsFor({ brand: "iphone", topic: "general" })} />
       <Branches locale={locale} />
     </div>

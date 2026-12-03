@@ -3,6 +3,7 @@ import { localePath } from "@/lib/i18n";
 import { SERVICE_PAGES } from "@/lib/services";
 import { SERVICE_IMAGES } from "@/lib/services/images";
 import { POSTS } from "@/lib/posts";
+import { SHIELD } from "@/lib/shield";
 import { BRANCHES, SITE_URL } from "@/lib/site";
 
 // Static dates (no `new Date()`): keep in sync when content changes.
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pair("/", LAST_MOD, "weekly", 1),
     ...pair("/ilab-approved-phone-1", LAST_MOD, "weekly", 0.9),
+    ...pair(SHIELD.path, SHIELD.updated, "monthly", 0.9),
     ...pair("/contact-us", LAST_MOD, "monthly", 0.8),
     ...pair("/get-directions-1", LAST_MOD, "monthly", 0.8),
     ...pair("/services", SERVICES_MOD, "weekly", 0.9),
