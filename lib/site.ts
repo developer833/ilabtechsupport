@@ -9,9 +9,9 @@ export const SITE_URL = (
 
 export const SITE = {
   name: "iLab Tech Support",
-  fullName: "iLab Tech Support | iPhone & Apple Repair in Bahrain",
+  fullName: "iLab Tech Support | iPhone & Android Repair in Bahrain",
   description:
-    "iLab Tech Support provides professional iPhone, iPad, Samsung and PlayStation repairs in Bahrain. Visit our service centers for expert repairs and support.",
+    "iLab Tech Support repairs iPhone, Samsung, Google Pixel, Huawei, Xiaomi and all Android phones, plus iPad, MacBook and PlayStation, at 3 branches in Bahrain.",
   locale: "en_BH",
   year: 2026,
   phone: { tel: "+97333175700", display: "+973 3317 5700", wa: "97333175700" },
@@ -124,6 +124,10 @@ export const DEVICES = [
   "Samsung",
   "Samsung foldable",
   "Google Pixel",
+  "Huawei / Honor",
+  "Xiaomi / Redmi / Poco",
+  "OnePlus / Oppo / Vivo",
+  "Other Android phone",
   "PlayStation",
 ] as const;
 
@@ -133,7 +137,7 @@ export const REPAIR_SERVICES: Service[] = [
   {
     slug: "screen",
     title: "Screen repair / replacement",
-    blurb: "Cracked or unresponsive display? iPhone screens are repaired with genuine, original Apple displays.",
+    blurb: "Cracked or unresponsive display on an iPhone or Android phone? iPhone screens are repaired with genuine, original Apple displays.",
   },
   {
     slug: "battery",
@@ -214,7 +218,7 @@ export const SERVICE_KEYWORDS = [
 export const FAQS = [
   {
     q: "Which devices does iLab Tech Support repair in Bahrain?",
-    a: "We repair iPhone, iPad, MacBook, Apple AirPods and Apple headsets, as well as Samsung phones (including foldables), Google Pixel phones and PlayStation consoles.",
+    a: "We repair iPhone and all Android phones, including Samsung (and Samsung foldables), Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo and Vivo. We also repair iPad, MacBook, Apple AirPods and headsets, and PlayStation consoles.",
   },
   {
     q: "What types of repair do you offer?",

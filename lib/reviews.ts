@@ -1,3 +1,5 @@
+import type { BrandId, Topic } from "./services/types";
+
 /**
  * Real Google reviews shown in the home page carousel.
  *
@@ -28,6 +30,12 @@ export type Review = {
   rating: 1 | 2 | 3 | 4 | 5;
   text: string;
   branchId: string;
+  /**
+   * Devices and repairs the review itself mentions. Only used to show the
+   * most relevant reviews first on each service page; never shown or edited.
+   */
+  brands?: BrandId[];
+  topics?: Topic[];
 };
 
 // Copied from the Google Maps review links shared by the owner, 2026-11-26.
@@ -37,12 +45,14 @@ export const REVIEWS: Review[] = [
     rating: 5,
     text: "Excellent & fast service!\nThe staff are accomodating & they explain clearly the possible issues on my mobiles Samsung S23 Ultra & Samsung M51. Both are working perfectly now. And the price for fixing is practically reasonable.\nHighly recommended!!!",
     branchId: "umm-al-hassam",
+    brands: ["samsung", "android"],
   },
   {
     author: "Fais Syed",
     rating: 5,
     text: "Excellent service!\nI visited to have my broken screen replaced with a new original one. The repair was fast and professional, and the price was much lower than I expected. The staff provided outstanding customer service.\nI’m happy with the experience and highly recommend them to anyone looking for quality products and great service.",
     branchId: "umm-al-hassam",
+    topics: ["screen"],
   },
   {
     author: "Haley Lorenzana",
@@ -55,6 +65,7 @@ export const REVIEWS: Review[] = [
     rating: 5,
     text: "Excellent service! They were very fast and professional, and they fixed my phone with a genuine battery at a very reasonable price. The service was quick, the quality was excellent, and I’m very happy with the result.\n\nSpecial thanks to Vishnu and Vishnu Prasad for their great customer service and professionalism. Highly recommended! 👍",
     branchId: "umm-al-hassam",
+    topics: ["battery"],
   },
   {
     author: "Nithin R",
@@ -67,11 +78,14 @@ export const REVIEWS: Review[] = [
     rating: 5,
     text: "I had experience with them for my macbook repair and I can say they are one of the top notch care taker of ur product in kingdom. Very friendly and supportive team. Highly recommended",
     branchId: "umm-al-hassam",
+    brands: ["macbook"],
   },
   {
     author: "udayanga lalan",
     rating: 5,
     text: "Had my iPhone battery replaced at the Um Al Hassam Ave branch in Manama and the service was outstanding! The staff was very knowledgeable, transparent about pricing, and replaced the battery quickly. My phone holds a full charge again like it’s brand new, and the battery health indicator works perfectly with no issues. Highly recommend them for fast and reliable phone repairs!🙏🏼🫡",
     branchId: "umm-al-hassam",
+    brands: ["iphone"],
+    topics: ["battery"],
   },
 ];

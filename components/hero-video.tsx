@@ -6,20 +6,33 @@ import { PauseIcon, PlayIcon } from "./icons";
 
 /**
  * Full-bleed looping hero video — same asset and behaviour as the original
- * (autoplay, loop, muted, inline, object-fit: cover), plus a pause control and
- * reduced-motion support.
+ * (loop, muted, inline, object-fit: cover), plus a pause control. The 4 MB file
+ * is only fetched after the page has loaded, so it does not compete with the
+ * first paint; reduced-motion and data-saver visitors only get it on request.
  */
 export function HeroVideo({ locale }: { locale: Locale }) {
   const t = UI[locale];
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.pause();
+    const { connection } = navigator as { connection?: { saveData?: boolean } };
+    if (
+      connection?.saveData ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
+    // Rejects if the browser blocks autoplay; the play button still works.
+    const start = () => void v.play().catch(() => {});
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
   function toggle() {
@@ -34,11 +47,10 @@ export function HeroVideo({ locale }: { locale: Locale }) {
       <video
         ref={ref}
         className="absolute inset-0 size-full object-cover"
-        autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         aria-hidden="true"

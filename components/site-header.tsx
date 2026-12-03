@@ -14,7 +14,7 @@ const HERO_PATHS = new Set(["/", "/iphone-service-center", "/ar"]);
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = UI[locale];
   const NAV_LINKS = [
-    { href: localePath(locale, "/#services"), label: t.nav.services },
+    { href: localePath(locale, "/services"), label: t.nav.services },
     { href: localePath(locale, "/ilab-approved-phone-1"), label: t.nav.approved },
     { href: localePath(locale, "/#locations"), label: t.nav.locations },
     { href: localePath(locale, "/blog"), label: t.nav.blog },

@@ -156,6 +156,42 @@ details > summary::-webkit-details-marker {
     22px 22px;
 }
 
+/* ---- Service pages: colours come from --svc-* vars (lib/services/brands.ts) ---- */
+.svc-hero {
+  background-color: var(--svc-from);
+  background-image:
+    radial-gradient(48rem 30rem at 85% 0%, rgb(var(--svc-glow) / 0.38), transparent 70%),
+    radial-gradient(30rem 22rem at 0% 100%, rgb(var(--svc-glow) / 0.16), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(140deg, var(--svc-from) 0%, var(--svc-to) 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    22px 22px,
+    100% 100%;
+}
+.svc-dark {
+  background-color: var(--svc-from);
+  background-image:
+    radial-gradient(40rem 26rem at 100% 100%, rgb(var(--svc-glow) / 0.22), transparent 70%),
+    linear-gradient(160deg, #0b0b0c 0%, var(--svc-from) 100%);
+}
+.svc-accent-text {
+  background: linear-gradient(90deg, #ffffff 0%, var(--svc-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes svc-panel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.svc-panel:not([hidden]) {
+  animation: svc-panel 0.35s ease-out;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

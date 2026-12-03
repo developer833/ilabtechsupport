@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "iLab Tech Support | iPhone & Apple Repair Bahrain";
+export const alt = "iLab Tech Support | iPhone & Android Repair Bahrain";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,14 +24,14 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.05 }}>
-            iPhone &amp; Apple Repair
+            iPhone &amp; Android Repair
           </div>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.05, color: "#c0c0c0" }}>
             in Bahrain
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#a0a0a0" }}>
-          Genuine Apple displays · 1-year warranty · 3 service centers
+          Every phone brand · 1-year battery warranty · 3 service centers
         </div>
       </div>
     ),

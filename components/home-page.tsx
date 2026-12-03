@@ -12,7 +12,6 @@ import { ServiceIcon } from "@/components/service-icons";
 import { ButtonLink, Section } from "@/components/ui";
 import {
   getBranches,
-  getKeywords,
   getOtherLocations,
   getServices,
   SITE_TEXT,
@@ -25,11 +24,13 @@ import {
   repairServiceSchema,
   webPageSchema,
 } from "@/lib/seo";
+import { HUB_PAGES } from "@/lib/services";
+import { BRANDS } from "@/lib/services/brands";
 import { SITE, waLink } from "@/lib/site";
 
 const COPY = {
   en: {
-    schemaTitle: "iLab Tech Support | iPhone & Apple Repair Bahrain",
+    schemaTitle: "iLab Tech Support | iPhone & Android Repair Bahrain",
     trustAria: "Why iLab",
     trust: [
       { k: "120", v: "tests on every ilab approved iPhone" },
@@ -37,7 +38,7 @@ const COPY = {
       { k: "3", v: "service centers across Bahrain" },
       { k: "Genuine", v: "original Apple displays for iPhone screen repair" },
     ],
-    partnerEyebrow: "Your trusted tech partner in Apple products",
+    partnerEyebrow: "Your trusted repair partner for iPhone & Android",
     partnerTitle: "Repairs done right, the first time.",
     partnerIntro:
       "iLab professional technicians serve and satisfy you with fast, reliable service and genuine hospitality. Our main goal is to build trust with every customer.",
@@ -73,7 +74,7 @@ const COPY = {
     svcEyebrow: "Service & repair",
     svcTitle: "Every repair your device needs.",
     svcIntro:
-      "From cracked screens to water damage, iPhone, iPad, MacBook, Samsung, Google Pixel and PlayStation — handled by iLab professional technicians.",
+      "From cracked screens to water damage: iPhone, Samsung, Google Pixel, Huawei, Xiaomi and every Android phone, plus iPad, MacBook and PlayStation — handled by iLab professional technicians.",
     svcWa: (t: string) => `Hi iLab, I need help with: ${t}`,
     quote: "Get a quote",
     devices: "Devices & brands we service",
@@ -82,7 +83,7 @@ const COPY = {
     howEyebrow: "How it works",
     howTitle: "From broken to fixed in three simple steps.",
     howIntro:
-      "Whether you walk into one of our Bahrain service centers or message us first, getting your iPhone, iPad, Samsung or PlayStation repaired with iLab is straightforward.",
+      "Whether you walk into one of our Bahrain service centers or message us first, getting your iPhone, Android phone, iPad or PlayStation repaired with iLab is straightforward.",
     steps: [
       {
         t: "Tell us what's wrong",
@@ -98,10 +99,10 @@ const COPY = {
       },
     ],
     aboutEyebrow: "About iLab Tech Support",
-    aboutTitle: "Bahrain's dedicated Apple service center.",
+    aboutTitle: "iPhone & Android repair specialists in Bahrain.",
     about: [
-      "iLab Tech Support is a dedicated Apple service centre in Bahrain, specializing in iPhone repair and providing comprehensive iPhone service, including battery replacement, screen replacement, charge port repair and maintenance of all Apple products. Our professional technicians serve and satisfy you with fast, reliable service delivered with hospitality, because our main goal is to build trust with every customer.",
-      "We are not only an iPhone service center. iLab is also a trusted Samsung service center, handling everything from Galaxy screen and battery repairs to Samsung fold phone service, and we offer Google Pixel phone service and repair for owners who want expert care close to home.",
+      "iLab Tech Support is a phone and device repair center in Bahrain, specializing in iPhone and Android repair: battery replacement, screen replacement, charge port repair, water-damage repair, software problems and maintenance of Apple products. Our professional technicians serve and satisfy you with fast, reliable service delivered with hospitality, because our main goal is to build trust with every customer.",
+      "We are not only an iPhone service center. iLab repairs Samsung Galaxy phones, from screen and battery repairs to foldable service, as well as Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo, Vivo and other Android phones.",
       "Beyond phones, we provide iPad service and repair, MacBook service, Apple AirPods service and repair, Apple headset service and repair, and PlayStation service. A diagnostic scan finds the fault first, so you only pay to fix what is actually wrong.",
       "Thinking of buying instead of repairing? Our iLab approved refurbished iPhones come with a one-year iLab warranty and the iLab Shield protection package, and every device goes through 120 tests before it reaches you. Visit our service centers at Dana Mall in Seef, Exhibition Avenue in Hoora and Umm Al Hassam in Manama — or message us and we will point you to the nearest one.",
     ],
@@ -118,7 +119,7 @@ const COPY = {
     ctaCall: "Call",
   },
   ar: {
-    schemaTitle: "iLab Tech Support | إصلاح iPhone وأجهزة آبل في البحرين",
+    schemaTitle: "iLab Tech Support | إصلاح iPhone وأندرويد في البحرين",
     trustAria: "لماذا iLab",
     trust: [
       { k: "120", v: "اختباراً على كل iPhone معتمد من iLab" },
@@ -126,7 +127,7 @@ const COPY = {
       { k: "3", v: "مراكز خدمة في أنحاء البحرين" },
       { k: "أصلية", v: "شاشات آبل الأصلية لإصلاح شاشات iPhone" },
     ],
-    partnerEyebrow: "شريكك التقني الموثوق لمنتجات آبل",
+    partnerEyebrow: "شريكك الموثوق لإصلاح iPhone وأندرويد",
     partnerTitle: "إصلاح متقن من أول مرة.",
     partnerIntro:
       "يخدمك فنيو iLab المحترفون بسرعة وموثوقية وحسن ضيافة. هدفنا الأول هو بناء الثقة مع كل عميل.",
@@ -162,7 +163,7 @@ const COPY = {
     svcEyebrow: "الخدمة والإصلاح",
     svcTitle: "كل إصلاح يحتاجه جهازك.",
     svcIntro:
-      "من الشاشات المكسورة إلى أضرار السوائل: iPhone وiPad وMacBook وسامسونج وGoogle Pixel وPlayStation — يتولاها فنيو iLab المحترفون.",
+      "من الشاشات المكسورة إلى أضرار السوائل: iPhone وسامسونج وGoogle Pixel وهواوي وشاومي وكل هواتف أندرويد، إضافة إلى iPad وMacBook وPlayStation — يتولاها فنيو iLab المحترفون.",
     svcWa: (t: string) => `مرحباً iLab، أحتاج مساعدة في: ${t}`,
     quote: "احصل على عرض سعر",
     devices: "الأجهزة والعلامات التجارية التي نخدمها",
@@ -171,7 +172,7 @@ const COPY = {
     howEyebrow: "كيف نعمل",
     howTitle: "من العطل إلى الإصلاح في ثلاث خطوات بسيطة.",
     howIntro:
-      "سواء زرت أحد مراكز خدمتنا في البحرين أو راسلتنا أولاً، فإصلاح iPhone أو iPad أو سامسونج أو PlayStation لدى iLab سهل ومباشر.",
+      "سواء زرت أحد مراكز خدمتنا في البحرين أو راسلتنا أولاً، فإصلاح iPhone أو هاتف أندرويد أو iPad أو PlayStation لدى iLab سهل ومباشر.",
     steps: [
       {
         t: "أخبرنا بالمشكلة",
@@ -187,10 +188,10 @@ const COPY = {
       },
     ],
     aboutEyebrow: "عن iLab Tech Support",
-    aboutTitle: "مركز خدمة آبل المتخصص في البحرين.",
+    aboutTitle: "متخصصون في إصلاح iPhone وأندرويد في البحرين.",
     about: [
-      "iLab Tech Support مركز خدمة متخصص بمنتجات آبل في البحرين، يركّز على إصلاح iPhone ويقدم خدمة شاملة تشمل استبدال البطارية واستبدال الشاشة وإصلاح منفذ الشحن وصيانة جميع منتجات آبل. يخدمك فنيونا المحترفون بسرعة وموثوقية وحسن ضيافة، لأن هدفنا الأول هو بناء الثقة مع كل عميل.",
-      "نحن لسنا مركز خدمة iPhone فقط. فـiLab أيضاً مركز خدمة سامسونج موثوق، نتولى فيه كل شيء من إصلاح شاشات وبطاريات Galaxy إلى خدمة هواتف سامسونج القابلة للطي، كما نقدم خدمة وإصلاح هواتف Google Pixel لمن يريد عناية متخصصة قريبة منه.",
+      "iLab Tech Support مركز لإصلاح الهواتف والأجهزة في البحرين، متخصص في إصلاح iPhone وأندرويد: استبدال البطارية والشاشة وإصلاح منفذ الشحن وأضرار السوائل ومشاكل البرمجيات وصيانة منتجات آبل. يخدمك فنيونا المحترفون بسرعة وموثوقية وحسن ضيافة، لأن هدفنا الأول هو بناء الثقة مع كل عميل.",
+      "نحن لسنا مركز خدمة iPhone فقط. تصلح iLab هواتف سامسونج جالكسي، من الشاشات والبطاريات إلى الهواتف القابلة للطي، إضافة إلى Google Pixel وهواوي وهونر وشاومي وريدمي وبوكو وون بلس وأوبو وفيفو وغيرها من هواتف أندرويد.",
       "إضافة إلى الهواتف، نقدم خدمة وإصلاح iPad وصيانة MacBook وخدمة وإصلاح AirPods وسماعات آبل وخدمة PlayStation. يكشف الفحص التشخيصي العطل أولاً، فلا تدفع إلا مقابل إصلاح ما يحتاج إصلاحاً فعلاً.",
       "تفكر في الشراء بدلاً من الإصلاح؟ تأتي هواتف iPhone المجددة والمعتمدة من iLab مع ضمان iLab لمدة سنة وباقة الحماية iLab Shield، ويخضع كل جهاز لـ120 اختباراً قبل أن يصل إليك. زر مراكز خدمتنا في دانة مول بالسيف وشارع المعارض في الحورة وأم الحصم في المنامة — أو راسلنا وسنرشدك إلى أقرب فرع.",
     ],
@@ -389,12 +390,15 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="mt-14 rounded-3xl border border-black/5 bg-white p-8 md:p-10">
           <h3 className="text-xl font-semibold">{c.devices}</h3>
           <ul className="mt-5 flex flex-wrap gap-2">
-            {getKeywords(locale).map((k) => (
-              <li
-                key={k}
-                className="rounded-full border border-black/10 px-4 py-2 text-sm text-charcoal"
-              >
-                {k}
+            {HUB_PAGES.map((h) => (
+              <li key={h.slug}>
+                <Link
+                  href={localePath(locale, `/services/${h.slug}`)}
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-sm text-charcoal transition hover:border-ink hover:text-ink"
+                >
+                  <span aria-hidden className="size-2 rounded-full" style={{ background: BRANDS[h.brand].theme.to }} />
+                  {BRANDS[h.brand].name[locale]}
+                </Link>
               </li>
             ))}
           </ul>

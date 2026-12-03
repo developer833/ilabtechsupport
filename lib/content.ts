@@ -47,7 +47,7 @@ const AR_BRANCH: Record<
 const AR_SERVICE: Record<string, Pick<Service, "title" | "blurb">> = {
   screen: {
     title: "إصلاح واستبدال الشاشة",
-    blurb: "شاشة مكسورة أو لا تستجيب؟ نصلح شاشات iPhone باستخدام شاشات آبل الأصلية.",
+    blurb: "شاشة iPhone أو هاتف أندرويد مكسورة أو لا تستجيب؟ نصلحها، ونستخدم في شاشات iPhone شاشات آبل الأصلية.",
   },
   battery: {
     title: "استبدال البطارية",
@@ -98,7 +98,7 @@ const AR_SERVICE: Record<string, Pick<Service, "title" | "blurb">> = {
 const AR_FAQS = [
   {
     q: "ما الأجهزة التي تصلحها iLab Tech Support في البحرين؟",
-    a: "نصلح أجهزة iPhone وiPad وMacBook وسماعات آبل AirPods وسماعات آبل، إضافة إلى هواتف سامسونج (بما فيها القابلة للطي) وهواتف Google Pixel وأجهزة PlayStation.",
+    a: "نصلح أجهزة iPhone وجميع هواتف أندرويد، ومنها سامسونج (بما فيها الهواتف القابلة للطي) وGoogle Pixel وهواوي وهونر وشاومي وريدمي وبوكو وون بلس وأوبو وفيفو. كما نصلح أجهزة iPad وMacBook وسماعات AirPods وسماعات آبل وأجهزة PlayStation.",
   },
   {
     q: "ما أنواع الإصلاح التي تقدمونها؟",
@@ -153,6 +153,10 @@ const AR_DEVICES = [
   "سامسونج",
   "سامسونج قابل للطي",
   "Google Pixel",
+  "هواوي / هونر",
+  "شاومي / ريدمي / بوكو",
+  "ون بلس / أوبو / فيفو",
+  "هاتف أندرويد آخر",
   "PlayStation",
 ];
 
@@ -200,8 +204,8 @@ export const SITE_TEXT = {
     description: SITE.description,
   },
   ar: {
-    fullName: "iLab Tech Support | إصلاح iPhone وأجهزة آبل في البحرين",
+    fullName: "iLab Tech Support | إصلاح iPhone وأندرويد في البحرين",
     description:
-      "تقدم iLab Tech Support خدمات إصلاح احترافية لأجهزة iPhone وiPad وسامسونج وPlayStation في البحرين. زر مراكز الخدمة لدينا للحصول على إصلاح ودعم من خبراء.",
+      "تصلح iLab Tech Support أجهزة iPhone وسامسونج وGoogle Pixel وهواوي وشاومي وجميع هواتف أندرويد، إضافة إلى iPad وMacBook وPlayStation في 3 فروع بالبحرين.",
   },
 } as const;

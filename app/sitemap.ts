@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 import { localePath } from "@/lib/i18n";
-import { SERVICE_PAGES } from "@/lib/landing";
+import { SERVICE_PAGES } from "@/lib/services";
+import { SERVICE_IMAGES } from "@/lib/services/images";
 import { POSTS } from "@/lib/posts";
 import { BRANCHES, SITE_URL } from "@/lib/site";
 
 // Static dates (no `new Date()`): keep in sync when content changes.
 const LAST_MOD = "2026-11-23";
+const SERVICES_MOD = "2026-12-03";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -16,18 +18,20 @@ function pair(
   lastModified: string,
   changeFrequency: Entry["changeFrequency"],
   priority: number,
+  images?: string[],
 ): Entry[] {
   const en = `${SITE_URL}${localePath("en", path)}`;
   const ar = `${SITE_URL}${localePath("ar", path)}`;
   const languages = { en, ar };
   return [
-    { url: en, lastModified, changeFrequency, priority, alternates: { languages } },
+    { url: en, lastModified, changeFrequency, priority, alternates: { languages }, images },
     {
       url: ar,
       lastModified,
       changeFrequency,
       priority: Math.max(priority - 0.1, 0.1),
       alternates: { languages },
+      images,
     },
   ];
 }
@@ -39,7 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pair("/ilab-approved-phone-1", LAST_MOD, "weekly", 0.9),
     ...pair("/contact-us", LAST_MOD, "monthly", 0.8),
     ...pair("/get-directions-1", LAST_MOD, "monthly", 0.8),
-    ...SERVICE_PAGES.flatMap((p) => pair(`/services/${p.slug}`, LAST_MOD, "monthly", 0.8)),
+    ...pair("/services", SERVICES_MOD, "weekly", 0.9),
+    ...SERVICE_PAGES.flatMap((p) =>
+      pair(`/services/${p.slug}`, p.updated, "monthly", p.kind === "hub" ? 0.9 : 0.8, [
+        `${SITE_URL}${SERVICE_IMAGES[p.image].src.src}`,
+      ]),
+    ),
     ...BRANCHES.flatMap((b) => pair(`/locations/${b.id}`, LAST_MOD, "monthly", 0.8)),
     ...pair("/blog", LAST_MOD, "weekly", 0.7),
     ...pair("/social-media", LAST_MOD, "monthly", 0.4),

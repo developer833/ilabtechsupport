@@ -69,7 +69,7 @@ export const UI = {
     waBranch: (a: string) => `Hi iLab ${a}, I have a question.`,
     footer: {
       blurb:
-        "Your trusted tech partner in Apple products. Professional iPhone, iPad, MacBook, Samsung, Google Pixel and PlayStation repairs across Bahrain.",
+        "Your trusted repair partner for iPhone and Android. Professional repairs for iPhone, Samsung, Google Pixel, Huawei, Xiaomi and every Android phone, plus iPad, MacBook and PlayStation, across Bahrain.",
       explore: "Explore",
       branches: "Bahrain branches",
       contact: "Contact",
@@ -133,7 +133,7 @@ export const UI = {
     waBranch: (a: string) => `مرحباً iLab فرع ${a}، لدي استفسار.`,
     footer: {
       blurb:
-        "شريكك التقني الموثوق لمنتجات آبل. إصلاحات احترافية لأجهزة iPhone وiPad وMacBook وسامسونج وGoogle Pixel وPlayStation في أنحاء البحرين.",
+        "شريكك الموثوق لإصلاح iPhone وأندرويد. إصلاحات احترافية لأجهزة iPhone وسامسونج وGoogle Pixel وهواوي وشاومي وكل هواتف أندرويد، إضافة إلى iPad وMacBook وPlayStation في أنحاء البحرين.",
       explore: "استكشف",
       branches: "فروعنا في البحرين",
       contact: "تواصل معنا",

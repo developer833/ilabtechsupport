@@ -9,19 +9,19 @@ import { BRANCHES } from "@/lib/site";
 const COPY = {
   en: {
     title: "Get Directions to iLab Tech Support Bahrain | iPhone Repair",
-    desc: "Expert Apple iPhone repair at iLab Tech Support. Visit our service center for fast, reliable iPhone repair services in Bahrain. Book your appointment now!",
+    desc: "Directions to iLab Tech Support's three Bahrain branches for iPhone and Android repair: Dana Mall Seef, Exhibition Avenue Hoora and Umm Al Hassam.",
     h1: "Get directions",
     intro:
-      "iLab Tech Support is a dedicated Apple service centre, specializing in iPhone repair and providing comprehensive iPhone service, including battery replacement and maintenance of all Apple products.",
+      "iLab Tech Support repairs iPhone and all Android phones, plus iPad, MacBook and PlayStation. Find the branch nearest to you.",
     section: "Our Bahrain service centers",
     map: (a: string) => `Map of ${a}`,
   },
   ar: {
     title: "الاتجاهات إلى iLab Tech Support البحرين | إصلاح iPhone",
-    desc: "إصلاح iPhone من آبل على أيدي الخبراء في iLab Tech Support. زر مركز خدمتنا للحصول على إصلاح سريع وموثوق في البحرين. احجز موعدك الآن!",
+    desc: "الاتجاهات إلى فروع iLab Tech Support الثلاثة في البحرين لإصلاح iPhone وأندرويد: دانة مول بالسيف وشارع المعارض بالحورة وأم الحصم.",
     h1: "الاتجاهات",
     intro:
-      "iLab Tech Support مركز خدمة متخصص بمنتجات آبل، يركّز على إصلاح iPhone ويقدم خدمة شاملة تشمل استبدال البطارية وصيانة جميع منتجات آبل.",
+      "تصلح iLab Tech Support أجهزة iPhone وجميع هواتف أندرويد، إضافة إلى iPad وMacBook وPlayStation. اعثر على أقرب فرع إليك.",
     section: "مراكز خدمتنا في البحرين",
     map: (a: string) => `خريطة ${a}`,
   },

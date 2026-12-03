@@ -5,6 +5,9 @@ import { SITE } from "@/lib/site";
  * Preserves the original site's tracking IDs (2x GA4 + Google Ads) using
  * next/script. Consent Mode v2 defaults to "denied" until the visitor accepts
  * the cookie banner (see cookie-consent.tsx).
+ *
+ * The third-party libraries load when the browser is idle. The small gtag init
+ * script still runs early so events fired before then are queued, not lost.
  */
 export function Analytics() {
   const loaderId = SITE.analytics.ga4[0];
@@ -33,12 +36,12 @@ fbq('track','PageView');
     <>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${loaderId}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Script id="gtag-init" strategy="afterInteractive">
         {init}
       </Script>
-      <Script id="fb-pixel" strategy="afterInteractive">
+      <Script id="fb-pixel" strategy="lazyOnload">
         {pixel}
       </Script>
     </>

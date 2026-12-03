@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getBranches } from "@/lib/content";
-import { SERVICE_PAGES, SERVICES_LABEL } from "@/lib/landing";
+import { SERVICES_LABEL } from "@/lib/landing";
+import { HUB_PAGES } from "@/lib/services";
 import { LTR, localePath, UI, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { EmailLink } from "./email-link";
@@ -141,7 +142,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           {SERVICES_LABEL[locale]}
         </h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          {SERVICE_PAGES.map((s) => (
+          <li>
+            <Link href={localePath(locale, "/services")} className="transition hover:text-white">
+              {SERVICES_LABEL[locale]}
+            </Link>
+          </li>
+          {HUB_PAGES.map((s) => (
             <li key={s.slug}>
               <Link
                 href={localePath(locale, `/services/${s.slug}`)}

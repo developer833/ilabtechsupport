@@ -11,7 +11,7 @@ import { SITE, waLink } from "@/lib/site";
 const COPY = {
   en: {
     title: "Contact iLab Tech Support | iPhone Repair in Bahrain",
-    desc: "Contact iLab Tech Support for iPhone and Apple repair in Bahrain. Call, message us on WhatsApp or visit one of our three service centers in person.",
+    desc: "Contact iLab Tech Support for iPhone and Android repair in Bahrain. Call, message us on WhatsApp or visit one of our three service centers in person.",
     h1: "Contact us",
     intro:
       "Better yet, see us in person! We love our customers, so feel free to visit during normal business hours.",
@@ -24,7 +24,7 @@ const COPY = {
   },
   ar: {
     title: "تواصل مع iLab Tech Support | إصلاح iPhone في البحرين",
-    desc: "تواصل مع iLab Tech Support لإصلاح iPhone وأجهزة آبل في البحرين. اتصل بنا أو راسلنا عبر واتساب أو زر أحد مراكز خدمتنا الثلاثة مباشرة.",
+    desc: "تواصل مع iLab Tech Support لإصلاح iPhone وأندرويد في البحرين. اتصل بنا أو راسلنا عبر واتساب أو زر أحد مراكز خدمتنا الثلاثة مباشرة.",
     h1: "اتصل بنا",
     intro:
       "الأفضل أن نراك شخصياً! نحب عملاءنا، فزرنا خلال ساعات العمل المعتادة.",

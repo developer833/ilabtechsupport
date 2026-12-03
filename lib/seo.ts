@@ -13,6 +13,8 @@ type PageSeo = {
   canonical?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  /** Share image for this page (defaults to the generated site image). */
+  image?: { url: string; width: number; height: number; alt: string };
 };
 
 export function buildMetadata({
@@ -23,9 +25,14 @@ export function buildMetadata({
   canonical,
   type = "website",
   noindex,
+  image: pageImage,
 }: PageSeo): Metadata {
   const base = canonical ?? path;
   const canonicalPath = localePath(locale, base);
+  // Setting `openGraph` replaces the file-based share images, so name them here.
+  const image = { width: 1200, height: 630, alt: SITE_TEXT[locale].fullName };
+  const ogImage = pageImage ?? { url: "/opengraph-image", ...image };
+  const twImage = pageImage ?? { url: "/twitter-image", ...image };
   return {
     title: { absolute: title },
     description,
@@ -47,8 +54,14 @@ export function buildMetadata({
       description,
       locale: locale === "ar" ? "ar_BH" : SITE.locale,
       alternateLocale: locale === "ar" ? [SITE.locale] : ["ar_BH"],
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [twImage],
+    },
   };
 }
 
@@ -107,14 +120,14 @@ export function branchSchemas(locale: Locale = "en") {
     "@type": ["ElectronicsStore", "LocalBusiness"],
     "@id": abs(`/#branch-${b.id}`),
     name: b.name,
-    url: abs(localePath(locale, "/")),
+    url: abs(localePath(locale, `/locations/${b.id}`)),
     image: abs("/opengraph-image"),
     telephone: SITE.phone.tel,
     priceRange: "$$",
     description:
       locale === "ar"
-        ? "إصلاح وصيانة أجهزة iPhone وiPad وMacBook وسامسونج وGoogle Pixel وPlayStation في البحرين."
-        : "Apple iPhone, iPad, MacBook, Samsung, Google Pixel and PlayStation repair and service in Bahrain.",
+        ? "إصلاح هواتف iPhone وأندرويد (سامسونج وGoogle Pixel وهواوي وشاومي وون بلس وأوبو وفيفو وغيرها)، إضافة إلى صيانة iPad وMacBook وPlayStation في البحرين."
+        : "iPhone and Android phone repair (Samsung, Google Pixel, Huawei, Xiaomi, OnePlus, Oppo, Vivo and more), plus iPad, MacBook and PlayStation service in Bahrain.",
     address: {
       "@type": "PostalAddress",
       streetAddress: b.streetAddress,
@@ -136,8 +149,8 @@ export function repairServiceSchema(locale: Locale = "en") {
   return {
     "@type": "Service",
     "@id": abs(ar ? "/ar#service" : "/#service"),
-    serviceType: ar ? "إصلاح الهواتف وأجهزة آبل" : "Phone and Apple device repair",
-    name: ar ? "إصلاح iPhone وأجهزة آبل في البحرين" : "iPhone & Apple repair in Bahrain",
+    serviceType: ar ? "إصلاح هواتف iPhone وأندرويد" : "iPhone and Android phone repair",
+    name: ar ? "إصلاح iPhone وأندرويد في البحرين" : "iPhone & Android repair in Bahrain",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: ar ? "البحرين" : "Bahrain" },
     hasOfferCatalog: {

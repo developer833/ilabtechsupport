@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
-  isService,
-  ServiceLandingPage,
   serviceMetadata,
   serviceStaticParams,
-} from "@/components/pages/landing";
+  ServiceView,
+} from "@/components/service/service-view";
+import { getServicePage } from "@/lib/services";
 
 export const generateStaticParams = serviceStaticParams;
 
@@ -24,6 +24,6 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (!isService(slug)) notFound();
-  return <ServiceLandingPage locale="ar" slug={slug} />;
+  if (!getServicePage(slug)) notFound();
+  return <ServiceView locale="ar" slug={slug} />;
 }

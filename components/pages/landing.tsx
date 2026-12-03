@@ -2,34 +2,21 @@ import Link from "next/link";
 import { BranchCard } from "@/components/branch-card";
 import { ArrowIcon, CheckIcon, PlusIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
-import type { PhotoName } from "@/components/photo";
 import { ButtonLink, PageHero, Section } from "@/components/ui";
 import { getBranches } from "@/lib/content";
 import { LTR, localePath, UI, type Locale } from "@/lib/i18n";
+import { BRANCH_TEXT } from "@/lib/landing";
+import { HUB_PAGES } from "@/lib/services";
 import {
-  BRANCH_TEXT,
-  SERVICE_PAGES,
-  SERVICES_LABEL,
-  getServicePage,
-} from "@/lib/landing";
-import {
-  ORG_ID,
   branchSchemas,
   breadcrumbSchema,
   buildMetadata,
   graph,
   webPageSchema,
 } from "@/lib/seo";
-import { BRANCHES, SITE, SITE_URL, waLink } from "@/lib/site";
+import { BRANCHES, SITE, waLink } from "@/lib/site";
 
 const flip = "rtl:-scale-x-100";
-
-/** Banner image per service page; pages without a fitting image have none. */
-const SERVICE_PHOTOS: Partial<Record<string, PhotoName>> = {
-  "iphone-screen-repair": "showcase",
-  "iphone-battery-replacement": "warranty",
-  "iphone-water-damage-repair": "water",
-};
 
 const L = {
   en: {
@@ -90,139 +77,6 @@ function CtaBar({ locale, topic }: { locale: Locale; topic: string }) {
   );
 }
 
-/* ------------------------------ service pages ----------------------------- */
-
-export const serviceStaticParams = () =>
-  SERVICE_PAGES.map((s) => ({ slug: s.slug }));
-
-export function serviceMetadata(locale: Locale, slug: string) {
-  const s = getServicePage(slug);
-  if (!s) return {};
-  return buildMetadata({
-    title: s.text[locale].title,
-    description: s.text[locale].desc,
-    path: `/services/${slug}`,
-    locale,
-  });
-}
-
-export function ServiceLandingPage({
-  locale,
-  slug,
-}: {
-  locale: Locale;
-  slug: string;
-}) {
-  const s = getServicePage(slug)!;
-  const c = s.text[locale];
-  const l = L[locale];
-  const t = UI[locale];
-  const path = localePath(locale, `/services/${slug}`);
-  const related = s.related
-    .map((r) => getServicePage(r))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
-  return (
-    <>
-      <JsonLd
-        data={graph(
-          webPageSchema(c.title, c.desc, path, locale),
-          {
-            "@type": "Service",
-            "@id": `${SITE_URL}${path}#service`,
-            name: c.h1,
-            serviceType: c.nav,
-            description: c.desc,
-            provider: { "@id": ORG_ID },
-            areaServed: { "@type": "Country", name: l.area },
-            inLanguage: locale,
-          },
-          {
-            "@type": "FAQPage",
-            inLanguage: locale,
-            mainEntity: c.faq.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
-          breadcrumbSchema([
-            { name: t.home, path: localePath(locale, "/") },
-            { name: SERVICES_LABEL[locale], path: localePath(locale, "/#services") },
-            { name: c.nav, path },
-          ]),
-        )}
-      />
-      <PageHero
-        title={c.h1}
-        intro={c.intro}
-        photo={
-          SERVICE_PHOTOS[slug] ? { name: SERVICE_PHOTOS[slug], locale } : undefined
-        }
-        crumbs={[
-          { name: t.home, href: localePath(locale, "/") },
-          { name: SERVICES_LABEL[locale], href: localePath(locale, "/#services") },
-          { name: c.nav },
-        ]}
-      />
-      <Section title={l.issues}>
-        <div className="grid gap-10 lg:grid-cols-2">
-          <ul className="space-y-3">
-            {c.issues.map((x) => (
-              <li key={x} className="flex items-start gap-3 text-lg text-charcoal">
-                <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-white">
-                  <CheckIcon width={14} height={14} strokeWidth={3} />
-                </span>
-                {x}
-              </li>
-            ))}
-          </ul>
-          <div className="reveal rounded-3xl border border-black/5 bg-white p-8 shadow-sm">
-            <h2 className="text-2xl font-semibold">{l.how}</h2>
-            <p className="mt-3 leading-relaxed text-charcoal">{c.process}</p>
-            <h3 className="mt-6 text-lg font-semibold">{l.why}</h3>
-            <ul className="mt-3 space-y-2 text-charcoal">
-              {c.points.map((p) => (
-                <li key={p} className="flex items-start gap-2">
-                  <CheckIcon width={16} height={16} strokeWidth={3} className="mt-1.5 shrink-0" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <CtaBar locale={locale} topic={c.nav} />
-      </Section>
-
-      <Section title={l.faq} className="bg-white">
-        <FaqList items={c.faq} />
-      </Section>
-
-      <Section title={l.related}>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {related.map((r) => (
-            <li key={r.slug}>
-              <Link
-                href={localePath(locale, `/services/${r.slug}`)}
-                className="group card-lift flex items-center justify-between rounded-3xl border border-black/5 bg-white p-6 font-display text-lg font-semibold"
-              >
-                {r.text[locale].nav}
-                <ArrowIcon className={`transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1 ${flip}`} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <h2 className="mb-6 mt-16 text-2xl font-semibold md:text-3xl">{l.visit}</h2>
-        <div className="grid gap-5 md:grid-cols-3">
-          {getBranches(locale).map((b) => (
-            <BranchCard key={b.id} branch={b} locale={locale} />
-          ))}
-        </div>
-      </Section>
-    </>
-  );
-}
-
 /* ------------------------------ branch pages ------------------------------ */
 
 export const branchStaticParams = () => BRANCHES.map((b) => ({ slug: b.id }));
@@ -239,7 +93,6 @@ export function branchMetadata(locale: Locale, slug: string) {
   });
 }
 
-export const isService = (slug: string) => Boolean(getServicePage(slug));
 export const isBranch = (slug: string) => BRANCHES.some((b) => b.id === slug);
 
 export function BranchLandingPage({
@@ -312,7 +165,7 @@ export function BranchLandingPage({
 
       <Section title={c.services} className="bg-white">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_PAGES.map((s) => (
+          {HUB_PAGES.map((s) => (
             <li key={s.slug}>
               <Link
                 href={localePath(locale, `/services/${s.slug}`)}

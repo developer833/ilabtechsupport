@@ -5,20 +5,20 @@ import { HeroVideo } from "./hero-video";
 
 const COPY = {
   en: {
-    eyebrow: "Apple service center · Bahrain",
-    l1: "iPhone & Apple repair",
+    eyebrow: "iPhone & Android repair · Bahrain",
+    l1: "iPhone & Android repair",
     l2: "in Bahrain.",
-    body: "Professional iPhone, iPad, Samsung and PlayStation repairs. Genuine Apple displays, one-year warranty on battery service, and three service centers across Bahrain.",
+    body: "Professional repairs for iPhone, Samsung, Google Pixel and every Android phone, plus iPad, MacBook and PlayStation. Genuine Apple displays for iPhone screens, a one-year warranty on battery service, and three service centers across Bahrain.",
     wa: "Book a repair on WhatsApp",
     call: "Call",
     explore: "Explore",
     scroll: "Scroll to services",
   },
   ar: {
-    eyebrow: "مركز خدمة آبل · البحرين",
-    l1: "إصلاح iPhone وأجهزة آبل",
+    eyebrow: "إصلاح iPhone وأندرويد · البحرين",
+    l1: "إصلاح iPhone وأندرويد",
     l2: "في البحرين.",
-    body: "إصلاحات احترافية لأجهزة iPhone وiPad وسامسونج وPlayStation. شاشات آبل أصلية، وضمان لمدة سنة على خدمة البطارية، وثلاثة مراكز خدمة في أنحاء البحرين.",
+    body: "إصلاحات احترافية لأجهزة iPhone وسامسونج وGoogle Pixel وكل هواتف أندرويد، إضافة إلى iPad وMacBook وPlayStation. شاشات آبل أصلية لشاشات iPhone، وضمان لمدة سنة على خدمة البطارية، وثلاثة مراكز خدمة في أنحاء البحرين.",
     wa: "احجز إصلاحك عبر واتساب",
     call: "اتصل",
     explore: "استكشف",

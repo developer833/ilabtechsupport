@@ -11,6 +11,17 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    // One canonical host: send www to the bare domain.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ilabtechsupport.com" }],
+        destination: "https://ilabtechsupport.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -16,8 +16,8 @@ import { SITE_URL, waLink } from "@/lib/site";
 
 const COPY = {
   en: {
-    title: "iLab Blog | iPhone & Apple Repair Tips from Bahrain",
-    desc: "Repair guides, device care tips and news about iPhone, iPad, Samsung and PlayStation service from iLab Tech Support's Bahrain service centers.",
+    title: "iLab Blog | iPhone & Android Repair Tips from Bahrain",
+    desc: "Repair guides, device care tips and news about iPhone, Samsung and Android phones, iPad and PlayStation from iLab Tech Support's Bahrain service centers.",
     h1: "The iLab blog",
     intro: "Repair guides, device care tips and news from our Bahrain service centers.",
     crumb: "Blog",
@@ -25,8 +25,8 @@ const COPY = {
     more: "Read more",
   },
   ar: {
-    title: "مدونة iLab | نصائح إصلاح iPhone وأجهزة آبل من البحرين",
-    desc: "أدلة إصلاح ونصائح للعناية بالأجهزة وأخبار عن خدمة iPhone وiPad وسامسونج وPlayStation من مراكز خدمة iLab Tech Support في البحرين.",
+    title: "مدونة iLab | نصائح إصلاح iPhone وأندرويد من البحرين",
+    desc: "أدلة إصلاح ونصائح للعناية بالأجهزة وأخبار عن خدمة iPhone وسامسونج وهواتف أندرويد وiPad وPlayStation من مراكز خدمة iLab Tech Support في البحرين.",
     h1: "مدونة iLab",
     intro: "أدلة إصلاح ونصائح للعناية بالأجهزة وأخبار من مراكز خدمتنا في البحرين.",
     crumb: "المدونة",
@@ -101,10 +101,10 @@ export function BlogIndexPage({ locale }: { locale: Locale }) {
 const POST = {
   en: {
     intro:
-      "iLab Tech Support is a dedicated Apple service centre in Bahrain. Our professional technicians serve you with fast, reliable service and real hospitality — our main goal is to build trust with every customer.",
+      "iLab Tech Support is an iPhone and Android repair center in Bahrain. Our professional technicians serve you with fast, reliable service and real hospitality — our main goal is to build trust with every customer.",
     h1: "What we repair",
-    h2: "Apple, Samsung, Google Pixel & PlayStation",
-    p2: "Beyond iPhone, we service iPad, MacBook, Apple AirPods and headsets, Samsung phones (including foldables), Google Pixel phones and PlayStation consoles.",
+    h2: "iPhone, Samsung, every Android phone & PlayStation",
+    p2: "Beyond iPhone, we repair Samsung phones (including foldables), Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo, Vivo and other Android phones, plus iPad, MacBook, Apple AirPods and headsets, and PlayStation consoles.",
     h3: "ilab approved phones",
     p3a: "Looking to buy? Our",
     p3link: "ilab approved refurbished iPhones",
@@ -121,10 +121,10 @@ const POST = {
   },
   ar: {
     intro:
-      "iLab Tech Support مركز خدمة متخصص بمنتجات آبل في البحرين. يخدمك فنيونا المحترفون بسرعة وموثوقية وحسن ضيافة — فهدفنا الأول هو بناء الثقة مع كل عميل.",
+      "iLab Tech Support مركز لإصلاح iPhone وأندرويد في البحرين. يخدمك فنيونا المحترفون بسرعة وموثوقية وحسن ضيافة — فهدفنا الأول هو بناء الثقة مع كل عميل.",
     h1: "ما الذي نصلحه",
-    h2: "آبل وسامسونج وGoogle Pixel وPlayStation",
-    p2: "إضافة إلى iPhone، نخدم أجهزة iPad وMacBook وسماعات آبل AirPods وهواتف سامسونج (بما فيها القابلة للطي) وهواتف Google Pixel وأجهزة PlayStation.",
+    h2: "iPhone وسامسونج وكل هواتف أندرويد وPlayStation",
+    p2: "إضافة إلى iPhone، نصلح هواتف سامسونج (بما فيها القابلة للطي) وGoogle Pixel وهواوي وهونر وشاومي وريدمي وبوكو وون بلس وأوبو وفيفو وغيرها من هواتف أندرويد، إضافة إلى iPad وMacBook وسماعات AirPods وسماعات آبل وأجهزة PlayStation.",
     h3: "هواتف iLab المعتمدة",
     p3a: "تفكر في الشراء؟ تخضع",
     p3link: "هواتف iPhone المجددة والمعتمدة من iLab",

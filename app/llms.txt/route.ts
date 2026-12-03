@@ -1,6 +1,6 @@
 import { BRANCHES, FAQS, OTHER_LOCATIONS, REPAIR_SERVICES, SITE, SITE_URL } from "@/lib/site";
 import { POSTS } from "@/lib/posts";
-import { SERVICE_PAGES } from "@/lib/landing";
+import { SERVICE_PAGES } from "@/lib/services";
 
 // Preserves the original site's /llms.txt (guide for AI crawlers), expanded
 // with services, branches and FAQs so LLMs can answer brand questions.
@@ -9,7 +9,7 @@ export function GET() {
 
 > ${SITE.description}
 
-iLab Tech Support is a dedicated Apple service centre in Bahrain offering iPhone, iPad, MacBook, AirPods, Samsung, Google Pixel and PlayStation repair, plus iLab approved refurbished iPhones with a one-year warranty.
+iLab Tech Support is a phone and device repair business in Bahrain. It repairs iPhone and all Android phones (Samsung, Google Pixel, Huawei, Honor, Xiaomi, Redmi, Poco, OnePlus, Oppo, Vivo and others), plus iPad, MacBook, AirPods and PlayStation, and sells iLab approved refurbished iPhones with a one-year warranty.
 
 ## Pages
 
@@ -25,12 +25,13 @@ ${POSTS.map((p) => `- [${p.title}](${SITE_URL}${p.path})`).join("\n")}
 
 ## Service and branch pages
 
-${SERVICE_PAGES.map((s) => `- [${s.text.en.nav}](${SITE_URL}/services/${s.slug})`).join("\n")}
+- [All repair services](${SITE_URL}/services)
+${SERVICE_PAGES.map((s) => `- [${s.text.en.nav}](${SITE_URL}/services/${s.slug}): ${s.text.en.desc}`).join("\n")}
 ${BRANCHES.map((b) => `- [${b.area}](${SITE_URL}/locations/${b.id})`).join("\n")}
 
 ## Arabic version (النسخة العربية)
 
-- [الصفحة الرئيسية](${SITE_URL}/ar): خدمات إصلاح iPhone وأجهزة آبل في البحرين
+- [الصفحة الرئيسية](${SITE_URL}/ar): خدمات إصلاح iPhone وأندرويد في البحرين
 - [هواتف iLab المعتمدة](${SITE_URL}/ar/ilab-approved-phone-1)
 - [الاتجاهات](${SITE_URL}/ar/get-directions-1)
 - [اتصل بنا](${SITE_URL}/ar/contact-us)
