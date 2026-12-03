@@ -62,7 +62,7 @@ export function HeroVideo({ locale }: { locale: Locale }) {
         type="button"
         onClick={toggle}
         aria-label={playing ? t.pauseVideo : t.playVideo}
-        className="absolute end-5 top-24 z-20 grid size-10 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur transition hover:bg-black/50 md:top-28"
+        className="absolute inset-e-5 top-24 z-20 grid size-10 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur transition hover:bg-black/50 md:top-28"
       >
         {playing ? <PauseIcon width={14} height={14} /> : <PlayIcon width={14} height={14} />}
       </button>

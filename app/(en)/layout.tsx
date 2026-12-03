@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         <a
           href="#main"
-          className="sr-only z-70 rounded-full bg-white px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+          className="sr-only z-70 rounded-full bg-white px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4"
         >
           {UI.en.skip}
         </a>

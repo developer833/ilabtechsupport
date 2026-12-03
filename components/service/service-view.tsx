@@ -152,7 +152,7 @@ function SectionHead({
     <header className="reveal mb-10 max-w-2xl md:mb-12">
       {eyebrow && (
         <p className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] ${dark ? "text-white/60" : "text-charcoal/70"}`}>
-          <span aria-hidden className="h-px w-6 bg-[var(--svc-accent)]" />
+          <span aria-hidden className="h-px w-6 bg-(--svc-accent)" />
           {eyebrow}
         </p>
       )}
@@ -229,7 +229,7 @@ function ReviewsSection({ locale, reviews }: { locale: Locale; reviews: Review[]
         {reviews.map((r) => (
           <li
             key={`${r.author}-${r.text.slice(0, 24)}`}
-            className="flex w-[85%] shrink-0 snap-start flex-col rounded-3xl border border-black/5 bg-[var(--svc-soft)] p-7 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
+            className="flex w-[85%] shrink-0 snap-start flex-col rounded-3xl border border-black/5 bg-(--svc-soft) p-7 sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
           >
             <Stars n={r.rating} label={l.stars(r.rating)} />
             <blockquote dir="auto" className="mt-4 grow whitespace-pre-line leading-relaxed text-charcoal">
@@ -275,9 +275,9 @@ function ServiceCard({ page, locale, sizes }: { page: ServicePage; locale: Local
       style={themeStyle(page.brand)}
       className="group card-lift relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-16/10 overflow-hidden">
         <Photo k={page.image} locale={locale} sizes={sizes} className="transition duration-700 ease-out group-hover:scale-105" />
-        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-[var(--svc-from)]/70 via-transparent to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-(--svc-from)/70 via-transparent to-transparent" />
       </div>
       <div className="flex grow flex-col p-6">
         <h3 className="text-lg font-semibold">{c.nav}</h3>
@@ -411,7 +411,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
               </ol>
             </nav>
             <p className="animate-rise mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/70">
-              <span aria-hidden className="h-px w-8 bg-[var(--svc-accent)]" />
+              <span aria-hidden className="h-px w-8 bg-(var(--svc-accent))" />
               {c.eyebrow}
             </p>
             <h1 className="svc-accent-text animate-rise mt-4 text-4xl font-semibold leading-[1.08] [animation-delay:100ms] md:text-6xl">
@@ -423,7 +423,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
             <ul className="animate-rise mt-7 grid gap-3 [animation-delay:300ms]">
               {c.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3 text-white/90">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[var(--svc-accent)] text-[var(--svc-on-accent)]">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-(var(--svc-accent)) text-(var(--svc-on-accent))">
                     <CheckIcon width={14} height={14} strokeWidth={3} />
                   </span>
                   {h}
@@ -464,12 +464,12 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
 
           <div className="relative">
             <div aria-hidden className="glow pointer-events-none absolute -inset-6 rounded-full bg-[rgb(var(--svc-glow)/0.25)] blur-3xl" />
-            <figure className="reveal-zoom photo-frame relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/10 lg:aspect-[5/6]">
+            <figure className="reveal-zoom photo-frame relative aspect-4/3 overflow-hidden rounded-4x1 border border-white/10 lg:aspect-5/6">
               <Photo k={page.image} locale={locale} priority sizes="(min-width:1024px) 560px, 92vw" />
               <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
             </figure>
             {reviews[0] && (
-              <div className="absolute -bottom-6 start-4 end-4 hidden rounded-2xl border border-black/5 bg-white/95 p-5 text-ink shadow-2xl backdrop-blur md:block lg:-start-8 lg:end-auto lg:max-w-xs">
+              <div className="absolute -bottom-6 inset-s-4 inset-e-4 hidden rounded-2xl border border-black/5 bg-white/95 p-5 text-ink shadow-2xl backdrop-blur md:block lg:-inset-s-8 lg:inset-e-auto lg:max-w-xs">
                 <Stars n={reviews[0].rating} label={l.stars(reviews[0].rating)} />
                 <p dir="auto" className="mt-2 line-clamp-3 text-sm leading-relaxed text-charcoal">
                   {reviews[0].text}
@@ -484,7 +484,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
       </section>
 
       {/* Symptom checker */}
-      <Wrap className="bg-[var(--svc-soft)]" label="svc-check-title">
+      <Wrap className="bg-(var(--svc-soft))" label="svc-check-title">
         <SectionHead id="svc-check-title" eyebrow={l.checkEyebrow} title={l.checkTitle(c.device)} intro={l.checkIntro} />
         <SymptomChecker locale={locale} slug={slug} symptoms={c.symptoms} device={c.device} issue={c.issue} />
       </Wrap>
@@ -511,7 +511,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
         <ol className="grid gap-5 md:grid-cols-3">
           {c.steps.map((s, i) => (
             <li key={s.title} className="reveal card-lift relative overflow-hidden rounded-3xl border border-black/5 bg-white p-8">
-              <span aria-hidden className="absolute -end-2 -top-6 font-display text-[7rem] font-bold leading-none text-[var(--svc-soft)]">
+              <span aria-hidden className="absolute -inset-e-2 -top-6 font-display text-[7rem] font-bold leading-none text-(var(--svc-soft))">
                 {i + 1}
               </span>
               <span className="relative grid size-11 place-items-center rounded-2xl bg-ink font-display font-semibold text-white">
@@ -529,12 +529,12 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
         <div className="mx-auto grid max-w-7xl gap-20 px-5 md:gap-28">
           {c.guide.map((g, i) => (
             <article key={g.heading} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <figure className={`reveal-zoom photo-frame relative aspect-[4/3] overflow-hidden rounded-[2rem] ${i % 2 ? "lg:order-2" : ""}`}>
+              <figure className={`reveal-zoom photo-frame relative aspect-4/3 overflow-hidden rounded-4x1 ${i % 2 ? "lg:order-2" : ""}`}>
                 <Photo k={guideImages[i % guideImages.length]} locale={locale} sizes="(min-width:1024px) 600px, 92vw" />
               </figure>
               <div className="reveal">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-charcoal/70">
-                  <span aria-hidden className="h-px w-6 bg-[var(--svc-accent)]" />
+                  <span aria-hidden className="h-px w-6 bg-(var(--svc-accent))" />
                   {l.guideEyebrow}
                 </p>
                 <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{g.heading}</h2>
@@ -703,14 +703,14 @@ export function ServicesIndexView({ locale }: { locale: Locale }) {
                     href={servicePath(locale, h.slug)}
                     className="group card-lift svc-hero on-dark relative flex flex-col overflow-hidden rounded-3xl text-white"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden">
+                    <div className="relative aspect-16/10 overflow-hidden">
                       <Photo k={h.image} locale={locale} sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 92vw" className="transition duration-700 ease-out group-hover:scale-105" />
-                      <div aria-hidden className="absolute inset-0 bg-linear-to-t from-[var(--svc-from)] via-[var(--svc-from)]/20 to-transparent" />
+                      <div aria-hidden className="absolute inset-0 bg-linear-to-t from-(var(--svc-from)]) via-(var(--svc-from))/20 to-transparent" />
                     </div>
                     <div className="relative -mt-12 p-6">
                       <h3 className="text-2xl font-semibold">{BRANDS[h.brand].name[locale]}</h3>
                       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">{h.text[locale].intro}</p>
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--svc-accent)]">
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text([var(--svc-accent))">
                         {h.text[locale].nav}
                         <ArrowIcon width={16} height={16} className={`transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1 ${flip}`} />
                       </span>

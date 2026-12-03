@@ -157,7 +157,7 @@ export function BranchLandingPage({
               src={`https://www.google.com/maps?q=${encodeURIComponent(rawBranch.mapsEmbedQuery)}&hl=${locale}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="aspect-[4/3] w-full border-0"
+              className="aspect-4/3 w-full border-0"
             />
           </figure>
         </div>
