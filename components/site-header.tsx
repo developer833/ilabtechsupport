@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { LTR, localePath, UI, type Locale } from "@/lib/i18n";
 import { SITE, waLink } from "@/lib/site";
 import { LanguageSwitch } from "./language-switch";
-import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { CloseIcon, MenuIcon, PhoneIcon, ShieldIcon, WhatsAppIcon } from "./icons";
 
 const HERO_PATHS = new Set(["/", "/iphone-service-center", "/ar"]);
 
@@ -34,6 +34,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }, []);
 
   const solid = !hasHero || scrolled || open;
+  const shieldHref = localePath(locale, "/ilab-shield");
 
   return (
     <header
@@ -69,8 +70,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium opacity-80 transition hover:opacity-100"
+              className={
+                l.href === shieldHref
+                  ? `shield-pill inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 xl:px-3.5 text-sm font-semibold transition hover:brightness-110 ${solid ? "" : "shield-pill-on-dark"}`
+                  : "text-sm font-medium opacity-80 transition hover:opacity-100"
+              }
             >
+              {l.href === shieldHref && <ShieldIcon width={15} height={15} className="shrink-0" />}
               {l.label}
             </Link>
           ))}
@@ -131,7 +137,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               onClick={() => setOpen(false)}
               className="block border-b border-black/5 py-4 font-display text-lg font-medium"
             >
-              {l.label}
+              {l.href === shieldHref ? (
+                <span className="shield-pill inline-flex items-center gap-2 px-4 py-1.5">
+                  <ShieldIcon width={18} height={18} />
+                  {l.label}
+                </span>
+              ) : (
+                l.label
+              )}
             </Link>
           ))}
         </nav>

@@ -2,17 +2,18 @@ import type { Locale } from "./i18n";
 
 /**
  * iLab Shield: the one source for its price and terms. Confirmed by the owner
- * (2026-12-03): 1-year complete warranty, one claim, covers screen breakage,
+ * (2026-12-03): 1-year complete warranty, covers screen breakage,
  * accidental damage, liquid damage, and faults & battery. BD 55; included with
  * every iLab approved iPhone.
+ * Copy says "1-year warranty" only; never state a number of claims (owner,
+ * 2026-12-04).
  */
 export const SHIELD = {
   price: 55,
   currency: "BHD",
   months: 12,
-  claims: 1,
   path: "/ilab-shield",
-  updated: "2026-12-03",
+  updated: "2026-12-04",
 } as const;
 
 export function shieldPrice(locale: Locale) {

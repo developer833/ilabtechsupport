@@ -15,7 +15,7 @@ iLab Tech Support is a phone and device repair business in Bahrain. It repairs i
 
 - [Home](${SITE_URL}/): services, locations, FAQ
 - [iLab approved phones](${SITE_URL}/ilab-approved-phone-1): refurbished iPhones, 120 tests, one-year warranty
-- [iLab Shield](${SITE_URL}/ilab-shield): 1-year complete warranty for BD 55 covering screen breakage, accidental damage, liquid damage, faults and battery (one claim; included with iLab approved iPhones)
+- [iLab Shield](${SITE_URL}/ilab-shield): 1-year complete warranty for BD 55 covering screen breakage, accidental damage, liquid damage, faults and battery (included with iLab approved iPhones)
 - [Get directions](${SITE_URL}/get-directions-1): branch maps
 - [Contact us](${SITE_URL}/contact-us)
 - [Blog](${SITE_URL}/blog)

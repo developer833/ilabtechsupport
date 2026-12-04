@@ -322,7 +322,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
   const reviews = reviewsFor(page);
   const img = SERVICE_IMAGES[page.image];
   const imgUrl = abs(img.src.src);
-  const guideImages: ImageKey[] = [
+  const guideImages: ImageKey[] = page.guideImages ?? [
     "repair-bench",
     "repair-tools",
     parent?.image ?? children[0]?.image ?? "repair-bench",

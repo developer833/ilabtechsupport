@@ -13,7 +13,7 @@ const COPY = {
     included: "Included",
     period: `for ${SHIELD.months} months of cover`,
     approvedNote: "Every iLab approved iPhone comes with iLab Shield at no extra cost.",
-    claim: `${SHIELD.claims} claim during the ${SHIELD.months}-month cover`,
+    warranty: "1-year warranty",
     cta: "Get iLab Shield on WhatsApp",
     ctaApproved: "Ask about approved iPhones",
     msg: `Hi iLab, I'd like to get iLab Shield (BD ${SHIELD.price}) for my phone.`,
@@ -25,7 +25,7 @@ const COPY = {
     included: "مشمولة",
     period: `لتغطية مدتها ${SHIELD.months} شهراً`,
     approvedNote: "يأتي كل iPhone معتمد من iLab مع iLab Shield دون أي تكلفة إضافية.",
-    claim: `مطالبة واحدة خلال فترة التغطية البالغة ${SHIELD.months} شهراً`,
+    warranty: "ضمان لمدة سنة",
     cta: "احصل على iLab Shield عبر واتساب",
     ctaApproved: "اسأل عن هواتف iPhone المعتمدة",
     msg: `مرحباً iLab، أود الحصول على iLab Shield (${SHIELD.price} د.ب) لهاتفي.`,
@@ -63,7 +63,7 @@ export function ShieldPrice({ locale, dark }: { locale: Locale; dark?: boolean }
       </div>
 
       <ul className="mt-7 space-y-3">
-        {[...SHIELD_COVER[locale].map((x) => x.title), c.claim].map((x) => (
+        {[...SHIELD_COVER[locale].map((x) => x.title), c.warranty].map((x) => (
           <li key={x} className="flex items-center gap-3">
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-emerald-400 text-emerald-950">
               <CheckIcon width={14} height={14} strokeWidth={3} />

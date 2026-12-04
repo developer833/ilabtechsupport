@@ -493,6 +493,7 @@ export const DEVICE_PAGES: ServicePage[] = [
     brand: "playstation",
     topic: "general",
     image: "playstation",
+    guideImages: ["playstation-board", "playstation-ps4", "playstation-controller"],
     related: ["iphone-repair", "ipad-repair", "samsung-repair"],
     updated: "2026-12-03",
     text: {

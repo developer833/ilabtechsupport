@@ -259,6 +259,56 @@ input[type="range"].range-spectrum {
   accent-color: var(--h-indigo);
 }
 
+/* ---- Header: iLab Shield green glass pill with a skeleton-style shimmer ---- */
+.shield-pill {
+  --shield-shine: rgb(255 255 255 / 0.95);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 1px solid rgb(22 163 74 / 0.4);
+  border-radius: 999px;
+  color: #14532d;
+  background: linear-gradient(135deg, rgb(34 197 94 / 0.26), rgb(16 185 129 / 0.1) 55%, rgb(34 197 94 / 0.22));
+  backdrop-filter: blur(10px) saturate(160%);
+  animation: shield-glow 2.4s ease-in-out infinite;
+}
+.shield-pill-on-dark {
+  --shield-shine: rgb(187 247 208 / 0.45);
+  border-color: rgb(134 239 172 / 0.5);
+  color: #f0fdf4;
+}
+.shield-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 25%, var(--shield-shine) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: shield-shimmer 2.4s ease-in-out infinite;
+}
+@keyframes shield-shimmer {
+  65%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes shield-glow {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 0 0 0 rgb(34 197 94 / 0.35),
+      0 4px 14px -6px rgb(22 163 74 / 0.5);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 0 0 4px rgb(34 197 94 / 0.08),
+      0 4px 20px -4px rgb(34 197 94 / 0.65);
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

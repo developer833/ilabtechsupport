@@ -55,6 +55,9 @@ export type ImageKey =
   | "ipad"
   | "macbook"
   | "playstation"
+  | "playstation-board"
+  | "playstation-ps4"
+  | "playstation-controller"
   | "airpods"
   | "repair-bench"
   | "repair-tools";
@@ -111,6 +114,8 @@ export type ServicePage = {
   /** Hub slug that a repair page belongs to. */
   parent?: string;
   image: ImageKey;
+  /** Photos beside the guide sections, in order; omit to use the shared repair photos. */
+  guideImages?: ImageKey[];
   /** Exactly 3 related page slugs. */
   related: string[];
   /** ISO date the copy last changed (used in the sitemap). */

@@ -24,6 +24,9 @@ import oneplus from "@/public/images/services/oneplus.jpg";
 import ipad from "@/public/images/services/ipad.jpg";
 import macbook from "@/public/images/services/macbook.jpg";
 import playstation from "@/public/images/services/playstation.jpg";
+import playstationBoard from "@/public/images/services/playstation-board.jpg";
+import playstationPs4 from "@/public/images/services/playstation-ps4.jpg";
+import playstationController from "@/public/images/services/playstation-controller.jpg";
 import airpods from "@/public/images/services/airpods.jpg";
 import repairBench from "@/public/images/services/repair-bench.jpg";
 import repairTools from "@/public/images/services/repair-tools.jpg";
@@ -32,8 +35,8 @@ export type ServiceImage = {
   src: StaticImageData;
   /** Describes only what is actually visible in the photo. */
   alt: { en: string; ar: string };
-  /** Photographer + photo page (Unsplash/Pexels). */
-  credit: { name: string; url: string; source: "Unsplash" | "Pexels" };
+  /** Photographer + photo page. */
+  credit: { name: string; url: string; source: "Unsplash" | "Pexels" | "Wikimedia Commons" };
 };
 
 export const SERVICE_IMAGES: Record<ImageKey, ServiceImage> = {
@@ -323,6 +326,42 @@ export const SERVICE_IMAGES: Record<ImageKey, ServiceImage> = {
       name: "Pascal",
       url: "https://www.pexels.com/photo/playstation-5-console-with-dualsense-controller-33513532/",
       source: "Pexels",
+    },
+  },
+  "playstation-board": {
+    src: playstationBoard,
+    alt: {
+      en: "PlayStation 5 motherboard laid flat on a grid mat",
+      ar: "اللوحة الأم لجهاز PlayStation 5 موضوعة على حصيرة مربعات",
+    },
+    credit: {
+      name: "Fritzchens Fritz",
+      url: "https://commons.wikimedia.org/wiki/File:Sony_PlayStation_5_motherboard.jpg",
+      source: "Wikimedia Commons",
+    },
+  },
+  "playstation-ps4": {
+    src: playstationPs4,
+    alt: {
+      en: "Black PlayStation 4 console with a DualShock 4 controller",
+      ar: "جهاز PlayStation 4 أسود مع يد تحكم DualShock 4",
+    },
+    credit: {
+      name: "Wikimedia Commons contributor",
+      url: "https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.jpg",
+      source: "Wikimedia Commons",
+    },
+  },
+  "playstation-controller": {
+    src: playstationController,
+    alt: {
+      en: "Blue DualSense controller for PlayStation 5 on a white background",
+      ar: "يد تحكم DualSense زرقاء لجهاز PlayStation 5 على خلفية بيضاء",
+    },
+    credit: {
+      name: "Wikimedia Commons contributor",
+      url: "https://commons.wikimedia.org/wiki/File:DualSense_Wireless_Controller_Cobalt_Blue.jpg",
+      source: "Wikimedia Commons",
     },
   },
   airpods: {
