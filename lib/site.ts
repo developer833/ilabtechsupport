@@ -44,6 +44,8 @@ export const SITE = {
     facebookDomain: "n8zbn5h8b8y2ap32peqhct56d5ixbc",
   },
   analytics: {
+    // Google tag container for the G-20ZB19W19T GA4 property.
+    gtm: "GTM-57TRF43F",
     ga4: ["G-QHQ9Y2QWP4", "G-BF2FDR6KMM"],
     ads: "AW-968033775",
     fbPixel: "17841462218027021",

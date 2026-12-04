@@ -2,8 +2,8 @@ import Script from "next/script";
 import { SITE } from "@/lib/site";
 
 /**
- * Preserves the original site's tracking IDs (2x GA4 + Google Ads) using
- * next/script. Consent Mode v2 defaults to "denied" until the visitor accepts
+ * Preserves the original site's tracking IDs (2x GA4 + Google Ads) and loads
+ * the newer Google tag container, using next/script. Consent Mode v2 defaults to "denied" until the visitor accepts
  * the cookie banner (see cookie-consent.tsx).
  *
  * The third-party libraries load when the browser is idle. The small gtag init
@@ -41,6 +41,11 @@ fbq('track','PageView');
       <Script id="gtag-init" strategy="afterInteractive">
         {init}
       </Script>
+      {/* Must stay after gtag-init: consent defaults and gtag('js') come first. */}
+      <Script
+        src={`https://www.googletagmanager.com/gtm.js?id=${SITE.analytics.gtm}`}
+        strategy="afterInteractive"
+      />
       <Script id="fb-pixel" strategy="lazyOnload">
         {pixel}
       </Script>
