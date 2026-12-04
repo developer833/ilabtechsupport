@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description: SITE_TEXT.ar.description,
   },
   verification: {
-    google: SITE.verification.google,
+    google: [...SITE.verification.google],
     other: { "facebook-domain-verification": SITE.verification.facebookDomain },
   },
   robots: {

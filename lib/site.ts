@@ -36,7 +36,11 @@ export const SITE = {
   poweredBy: "ione group intl",
   themeColor: "#c0c0c0",
   verification: {
-    google: "UVOpeqAAFGXVYqIoQMVgHSiRv5Mf9Tb2o72dUDhNlZk",
+    // One Search Console token per verified owner; each renders its own tag.
+    google: [
+      "UVOpeqAAFGXVYqIoQMVgHSiRv5Mf9Tb2o72dUDhNlZk",
+      "C8zjDkM7sTBTEnrtBTfmJl__k9Qz-ywkvCvkd4xtlmI",
+    ],
     facebookDomain: "n8zbn5h8b8y2ap32peqhct56d5ixbc",
   },
   analytics: {
